@@ -1,65 +1,57 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Bike, Film, Gauge } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="mx-auto max-w-5xl px-6 py-16">
+      <section className="text-center">
+        <p className="text-sm font-medium uppercase tracking-wider text-sky-500">
+          Self-hosted · Personal use
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-100">
+          Turn your GPX track into a POV video.
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+          Upload a GPS track, get back a downloadable video tracing the route through
+          street-level imagery. Plays at 0.5×, 1×, 2×, 5×, and 10× speed.
+        </p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Link href="/new">
+            <Button size="lg">
+              Create a video <ArrowRight className="size-4" />
+            </Button>
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <section className="mt-20 grid gap-6 sm:grid-cols-3">
+        <Card>
+          <Bike className="size-6 text-sky-500" />
+          <CardTitle className="mt-3">Built for road rides &amp; runs</CardTitle>
+          <CardDescription className="mt-2">
+            Sample density configurable from 10 to 50 m. Pulls Mapillary first,
+            falls back to Google Street View for coverage gaps.
+          </CardDescription>
+        </Card>
+        <Card>
+          <Film className="size-6 text-sky-500" />
+          <CardTitle className="mt-3">Smooth output</CardTitle>
+          <CardDescription className="mt-2">
+            Motion-compensated frame interpolation and two-pass video stabilization
+            via ffmpeg, all on CPU. No GPU required.
+          </CardDescription>
+        </Card>
+        <Card>
+          <Gauge className="size-6 text-sky-500" />
+          <CardTitle className="mt-3">5 playback speeds</CardTitle>
+          <CardDescription className="mt-2">
+            0.5× / 1× / 2× via the player&apos;s playback rate; pre-rendered 5× and
+            10× variants for choppy-free fast forward.
+          </CardDescription>
+        </Card>
+      </section>
     </div>
   );
 }

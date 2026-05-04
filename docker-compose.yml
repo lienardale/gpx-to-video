@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: gpx-to-video:local
+    ports:
+      - "${HOST_PORT:-8787}:8787"
+    environment:
+      MAPILLARY_ACCESS_TOKEN: ${MAPILLARY_ACCESS_TOKEN}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      MAX_GPX_BYTES: "5242880"
+      DEFAULT_SAMPLE_METERS: "20"
+      DATA_ROOT: /app/data
+      PORT: "8787"
+      HOSTNAME: "0.0.0.0"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
