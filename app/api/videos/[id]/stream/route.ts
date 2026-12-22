@@ -2,7 +2,7 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { type NextRequest } from "next/server";
-import { videoPath, type Variant } from "@/lib/paths";
+import { isJobId, videoPath, type Variant } from "@/lib/paths";
 
 const VARIANTS: Variant[] = ["base", "x5", "x10"];
 
@@ -11,6 +11,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
+  if (!isJobId(id)) return new Response("Not found", { status: 404 });
   const variantParam = req.nextUrl.searchParams.get("variant") ?? "base";
   if (!VARIANTS.includes(variantParam as Variant)) {
     return new Response("Bad variant", { status: 400 });
