@@ -91,12 +91,13 @@
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Version 6 leaves maps blank under Next.js: its worker file is not emitted. A person decides.",
+      "description": "Version 6 leaves maps blank under Next.js: its worker file is not emitted. CI draws no map, so a person checks every update.",
       "matchPackageNames": [
         "maplibre-gl"
       ],
       "allowedVersions": "<6",
-      "minimumReleaseAge": "7 days"
+      "minimumReleaseAge": "7 days",
+      "automerge": false
     },
     {
       "description": "eslint-config-next accepts TypeScript below 6.1, and Next.js does not support the TypeScript 7 compiler.",
