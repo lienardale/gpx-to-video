@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { statusPath } from "./paths";
+import { isJobId, statusPath } from "./paths";
 import type { JobStatus } from "./types";
 
 const writeQueues = new Map<string, Promise<unknown>>();
@@ -25,6 +25,7 @@ async function atomicWriteJson(filePath: string, data: unknown): Promise<void> {
 }
 
 export async function readStatus(jobId: string): Promise<JobStatus | null> {
+  if (!isJobId(jobId)) return null;
   try {
     const raw = await readFile(statusPath(jobId), "utf8");
     return JSON.parse(raw) as JobStatus;

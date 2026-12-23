@@ -1,0 +1,127 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":dependencyDashboard",
+    ":enableVulnerabilityAlertsWithLabel(security)",
+    "group:monorepos",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "description": [
+    "Every update waits 7 days, so a hijacked release can be withdrawn before it is proposed. Security updates skip the wait.",
+    "platformAutomerge is off so that Renovate itself waits for green checks; this works without branch protection.",
+    "constraints.npm: lockfiles are written with the npm that Node 24 ships. Move it together with .nvmrc."
+  ],
+  "timezone": "Europe/Paris",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "constraints": {
+    "npm": "^11"
+  },
+  "prConcurrentLimit": 5,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": [
+      "security",
+      "dependencies"
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on the first day of the month"
+    ]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Images named in workflow env blocks.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+: [^\\s:]+:(?<currentValue>[^\\s@]+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Patch and minor updates merge once CI is green.",
+      "matchUpdateTypes": [
+        "patch",
+        "minor",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Below 1.0 a minor can break things: a person decides.",
+      "matchCurrentVersion": "/^[~^]?0\\./",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": false,
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Framework: moves together, a person decides.",
+      "matchPackageNames": [
+        "next",
+        "eslint-config-next",
+        "react",
+        "react-dom"
+      ],
+      "groupName": "next and react",
+      "automerge": false,
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Version 6 leaves maps blank under Next.js: its worker file is not emitted. CI draws no map, so a person checks every update.",
+      "matchPackageNames": [
+        "maplibre-gl"
+      ],
+      "allowedVersions": "<6",
+      "minimumReleaseAge": "7 days",
+      "automerge": false
+    },
+    {
+      "description": "eslint-config-next accepts TypeScript below 6.1, and Next.js does not support the TypeScript 7 compiler.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1",
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Matches the Node version in .nvmrc. Move both together.",
+      "matchPackageNames": [
+        "@types/node"
+      ],
+      "allowedVersions": "<25",
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Node majors move together with .nvmrc and @types/node: a person decides.",
+      "matchPackageNames": [
+        "node"
+      ],
+      "allowedVersions": "<25",
+      "minimumReleaseAge": "7 days"
+    }
+  ]
+}

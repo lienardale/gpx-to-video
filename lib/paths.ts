@@ -3,6 +3,11 @@ import path from "node:path";
 
 const DATA_ROOT = process.env.DATA_ROOT ?? path.join(process.cwd(), "data");
 
+/** Job ids become folder names: anything else, such as "../x", is refused. */
+export function isJobId(id: string): boolean {
+  return /^[\w-]{1,64}$/.test(id);
+}
+
 export function jobsRoot(): string {
   return path.join(DATA_ROOT, "jobs");
 }
